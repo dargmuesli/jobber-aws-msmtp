@@ -1,6 +1,7 @@
 FROM ghcr.io/dargmuesli/jobber:1.4.9-alpine@sha256:10e79e8c7a1b4e39839a3468ceb0c312bfbf48db9c01eba503bd67d8bf569288
 
 # Allow package installations.
+# hadolint ignore=DL3066
 USER root
 
 # renovate: datasource=repology depName=alpine_3_19/ca-certificates
@@ -24,4 +25,5 @@ RUN apk --no-cache add \
     && ln -sf /usr/bin/msmtp /usr/sbin/sendmail
 
 # Switch back to the original user.
+# hadolint ignore=DL3066
 USER jobberuser
